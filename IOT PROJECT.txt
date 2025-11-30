@@ -1,0 +1,67 @@
+/*************************************************************
+  This is a simple demo of sending and receiving some data.
+  Be sure to check out other examples!
+ *************************************************************/
+
+// Template ID, Device Name and Auth Token are provided by the Blynk.Cloud
+// See the Device Info tab, or Template settings
+
+#define BLYNK_TEMPLATE_ID           "TMPL38qL6Gw0W"
+#define BLYNK_DEVICE_NAME           "Relay"
+#define BLYNK_AUTH_TOKEN            "ohJPrkD_gIIvYcotXtmfr1TF2aG3zKVj"
+
+#define BLYNK_PRINT Serial
+#include <ESP8266WiFi.h>
+#include <BlynkSimpleEsp8266.h>
+
+char auth[] = BLYNK_AUTH_TOKEN;
+char ssid[] = "purple";
+char pass[] = "1234567890";
+#define r1 D0
+
+BLYNK_WRITE(V0)
+{
+  int value = param.asInt();
+  Serial.println(value);
+  if (value == 1)
+  {
+    Serial.println("Relay 1 ON");
+    digitalWrite(D0, LOW); 
+  }
+  if (value == 0)
+  {
+    Serial.println("Relay 1 OFF");
+    digitalWrite(D0, HIGH); 
+  }
+}
+
+void setup()
+{
+  Serial.begin(115200);
+  Blynk.begin(auth, ssid, pass);
+  pinMode(D0, OUTPUT);
+  digitalWrite(D0, HIGH);
+}
+
+void loop()
+{
+  Blynk.run();
+
+  if (Serial.available() > 0)
+  {
+    char a = Serial.read();
+    Serial.print("Received char: ");
+    Serial.println(a);
+    if (a == 'a')
+    {
+      Serial.println("Relay 1 ON");
+      digitalWrite(D0, LOW); 
+    }
+    if (a == 'b')
+    {
+      Serial.println("Relay 1 OFF");
+      digitalWrite(D0, HIGH); 
+    }
+    delay(5000);  // Debouncing delay
+  }
+}
